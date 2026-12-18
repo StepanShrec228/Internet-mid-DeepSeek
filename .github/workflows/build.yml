@@ -211,7 +211,7 @@ jobs:
           cat << 'EOF' > src/main/java/com/example/internetmod/InternetScreen.java
           package com.example.internetmod;
 
-          import net.minecraft.client.gui.GuiGraphics;
+          import net.minecraft.client.gui.GuiGraphicsExtractor;
           import net.minecraft.client.gui.components.Button;
           import net.minecraft.client.gui.screens.Screen;
           import net.minecraft.network.chat.Component;
@@ -298,8 +298,8 @@ jobs:
               }
 
               @Override
-              public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-                  super.render(graphics, mouseX, mouseY, partialTick);
+              public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+                  super.extractRenderState(graphics, mouseX, mouseY, delta);
 
                   graphics.fill(0, 0, this.width, this.height, 0xE60A0A0F);
 
@@ -307,8 +307,9 @@ jobs:
                   graphics.fill(l, t, r, b, 0xFF161B22);
                   graphics.fill(l + 10, t + 10, r - 10, b - 10, 0xFF0D1117);
                   graphics.fill(l + 20, t + 20, r - 20, t + 44, 0xFF21262D);
-                  graphics.drawString(this.font, "URL: " + this.url, l + 28, t + 28, 0xFF58A6FF);
-                  graphics.drawString(this.font, "STATUS: " + this.status, l + 24, t + 56, 0xFF3DDC84);
+
+                  graphics.text(this.font, "URL: " + this.url, l + 28, t + 28, 0xFF58A6FF, false);
+                  graphics.text(this.font, "STATUS: " + this.status, l + 24, t + 56, 0xFF3DDC84, false);
 
                   int textY = t + 78;
                   int textX = l + 24;
@@ -317,11 +318,11 @@ jobs:
                       List<String> lines = wrapText(this.pageText, 68);
                       for (String line : lines) {
                           if (textY > b - 24) break;
-                          graphics.drawString(this.font, line, textX, textY, 0xFFE6E6F0);
+                          graphics.text(this.font, line, textX, textY, 0xFFE6E6F0, false);
                           textY += 12;
                       }
                   } else {
-                      graphics.drawString(this.font, "Fetching website content...", textX, textY, 0xFF8B8BA0);
+                      graphics.text(this.font, "Fetching website content...", textX, textY, 0xFF8B8BA0, false);
                   }
               }
 
